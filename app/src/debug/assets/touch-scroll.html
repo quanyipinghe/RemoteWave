@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原生触摸滑动测试</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}canvas{position:fixed;width:100%;height:100%;touch-action:none}p{position:fixed;z-index:1;pointer-events:none;font:24px sans-serif}</style>
+<canvas></canvas><p id="status">滑动测试已就绪</p>
+<script>
+let lastY=0,total=0,reported=false;const report=state=>fetch('/'+state);const canvas=document.querySelector('canvas'),status=document.getElementById('status');
+canvas.addEventListener('touchstart',e=>{lastY=e.touches[0].clientY});
+canvas.addEventListener('touchmove',e=>{total+=lastY-e.touches[0].clientY;lastY=e.touches[0].clientY;if(total>10){status.textContent='滑动成功';if(!reported){reported=true;report('dragged')}}e.preventDefault()},{passive:false});
+canvas.addEventListener('touchcancel',()=>{status.textContent='已取消手势';report('cancelled')});
+canvas.addEventListener('click',()=>{status.textContent='点击成功';report('clicked')});
+requestAnimationFrame(()=>requestAnimationFrame(()=>report('ready')));
+</script>

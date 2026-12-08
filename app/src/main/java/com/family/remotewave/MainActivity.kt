@@ -169,7 +169,7 @@ class MainActivity : Activity() {
  private fun toolbar() {
   pointer.reset(); val body=column(); body.addView(text(current))
   fun action(label:String,fn:()->Unit) { body.addView(button(label) { popup?.dismiss();fn() }) }
-  action("输入网址"){address()}; action(if(pointer.scrolling)"切换光标模式" else "切换滚动模式"){pointer.scrolling=!pointer.scrolling;toast(if(pointer.scrolling)"滚动模式：方向键滚动，返回退出" else "光标模式")}
+  action("输入网址"){address()}; action(if(pointer.scrolling)"切换光标模式" else "切换滚动模式"){pointer.scrolling=!pointer.scrolling;toast(if(pointer.scrolling)"滚动模式：先把光标放在内容内，方向键模拟手指滑动，返回退出" else "光标模式")}
   if(canBack)action("后退"){session.goBack()}; if(canForward)action("前进"){session.goForward()}
   action("刷新"){session.reload()};action("停止加载"){session.stop()};action("添加书签"){save("bookmarks",current,title);toast("已保存书签")}
   action("手机连接"){remoteDialog()};action("首页"){showHome()};action("设置"){settings()};action("返回网页"){}

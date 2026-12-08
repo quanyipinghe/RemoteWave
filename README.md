@@ -5,7 +5,7 @@
 ## 操作
 
 - 方向键移动白色光标；短按确认点击；长按确认约半秒打开工具栏。菜单键也可打开。
-- 工具栏切换滚动模式，方向键滚动光标位置的区域，返回退出。输入框由系统输入法处理。
+- 先把光标移到要滚动的内容内，再通过工具栏切换滚动模式；方向键模拟手指滑动，可滚动普通网页及触摸式 Canvas 课件，返回退出。页面两侧空白处无法带动课件。输入框由系统输入法处理。
 - 返回依次关闭输入法/菜单、滚动模式、网页视频全屏、网页历史，再回首页。首页退出需要确认。
 - 首页提供网址、手机连接、书签和最近访问；长按书签/最近记录可删除。
 - 电视地址输入框提供粘贴按钮。仅支持 HTTP/HTTPS；无协议补 HTTPS，明确 HTTP 保留，可访问家庭局域网站点。
@@ -26,10 +26,10 @@
 ./scripts/build.sh
 ```
 
-运行单元测试、Lint、assembleDebug，输出 dist/remotewave-0.1.0-时间.apk。APK 可通过 U 盘或 ADB 侧载：
+运行单元测试、Lint、assembleDebug，输出 dist/remotewave-gecko-0.1.0-时间.apk。APK 可通过 U 盘或 ADB 侧载：
 
 ```sh
-adb install -r dist/remotewave-0.1.0-时间.apk
+adb install -r dist/remotewave-gecko-0.1.0-时间.apk
 ```
 
 当前脚本产物为 **debug 签名测试包**。同机同签名可覆盖升级；换签名不能覆盖安装，卸载将删除本地数据。发布前应由维护者在本机外部配置固定 release keystore；不要提交密钥、密码、local.properties 或构建产物。
